@@ -516,3 +516,66 @@ This discrepancy must be resolved before treating the smoke run as a validated M
 4. Implement exact trace replay and controlled competitor comparisons, with explicit documentation of packet format, traffic timing, router pipeline, buffering, and measurement windows.
 
 The approximately 3.36% smoke-test latency difference is retained as a preliminary observation only. It is not promoted to a research performance claim.
+
+
+## 17. Dynamic BookSim route trace and clean rebuild (29 November 2026)
+
+This update records a bounded routing diagnostic performed after the 26 November smoke and static graph audit. It adds evidence about the route selected by the compiled BookSim routing callback for one specific source/destination pair; it does not constitute an all-pairs dynamic routing validation or a performance benchmark.
+
+### 17.1 Matched smoke configuration
+
+The Tree-only and Express configurations used the same BookSim settings:
+
+| Parameter | Tree-only | Express |
+|---|---|---|
+| Topology | AnyNet | AnyNet |
+| Routing function | `muqarnas` | `muqarnas` |
+| Traffic | Uniform | Uniform |
+| Injection rate | 0.01 | 0.01 |
+| Seed | 1 | 1 |
+| Simulation type | Latency | Latency |
+| Read/write traffic mode | Disabled (`use_read_write=0`) | Disabled (`use_read_write=0`) |
+
+The only intended network-level difference is the generated graph: Tree-only has the 20-link hierarchical backbone and no active lateral links; Express has the same backbone plus 20 active lateral links. The smoke logs were produced under the result directory:
+
+`results/booksim_muqarnas_smoke_20261129T184756Z`
+
+### 17.2 Bounded dynamic route observation: PE0 to PE1
+
+A temporary, bounded diagnostic trace was added to the AnyNet routing callback for packets with source PE 0 and destination PE 1. The trace records the router identifier and selected output port. The observed router sequence was:
+
+| Configuration | Observed router sequence | Interpretation |
+|---|---|---|
+| Tree-only | 0 → 16 → 1 | The packet traversed the root-side hierarchy through the regional router. |
+| Express | 0 → 1 | The packet selected the direct same-domain lateral connection. |
+
+This observation is consistent with the generated graphs and the intended distinction between the two configurations for this same-domain PE pair. The trace was bounded to a maximum of 64 callback records; repeated callback records are not interpreted as a count of unique packets. The diagnostic did not include a packet identifier and did not test every source/destination pair.
+
+### 17.3 Trace cleanup and rebuild
+
+After collecting the diagnostic output, the temporary trace-instrumented source was preserved separately as:
+
+`networks/anynet.cpp.trace_pe0_pe1`
+
+The source file `networks/anynet.cpp` was restored from the pre-trace backup:
+
+`networks/anynet.cpp.bak_before_trace_20261127T084009`
+
+A subsequent source search for `MUQARNAS_TRACE` and `muqarnas_trace_count` returned no matches. BookSim was rebuilt with `make -j1`, and the reported build exit code was **0**. This confirms a successful rebuild after restoring the non-instrumented source; it does not independently validate every routing case.
+
+### 17.4 Evidence boundaries and next validation
+
+**Established by this diagnostic**
+- Tree-only and Express smoke configurations used the same listed traffic, injection, seed, and simulation settings.
+- For the traced PE0→PE1 case, the observed router sequence differed as expected: 0→16→1 for Tree-only and 0→1 for Express.
+- The temporary trace instrumentation was removed from the active source, and the restored source compiled successfully.
+
+**Not established**
+- Dynamic route correctness for all 240 ordered non-self source/destination pairs.
+- Correct handling of all direct-lateral, same-domain hierarchical, cross-domain, and self-destination cases.
+- A validated multi-seed performance result, saturation point, or statistically significant advantage.
+- A fair comparison against external NoC architectures.
+
+**Next step:** run a deterministic, bounded dynamic route-selection test over all ordered non-self PE pairs in both configurations, checking each selected output port against the corresponding generated AnyNet graph. Keep route correctness results separate from latency/throughput comparisons.
+
+The PE0→PE1 trace is therefore reported as a targeted diagnostic observation only. It does not supersede the limitations stated in Sections 15 and 16, and no general Muqarnas performance-superiority claim is made.
