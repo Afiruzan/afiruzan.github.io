@@ -579,3 +579,74 @@ A subsequent source search for `MUQARNAS_TRACE` and `muqarnas_trace_count` retur
 **Next step:** run a deterministic, bounded dynamic route-selection test over all ordered non-self PE pairs in both configurations, checking each selected output port against the corresponding generated AnyNet graph. Keep route correctness results separate from latency/throughput comparisons.
 
 The PE0→PE1 trace is therefore reported as a targeted diagnostic observation only. It does not supersede the limitations stated in Sections 15 and 16, and no general Muqarnas performance-superiority claim is made.
+
+## 18. BookSim routing-function audit and all-pairs port reconstruction (1 December 2026)
+
+This update records the next verification stage after the bounded PE0→PE1 trace in Section 17. It resolves the routing-function registration question and adds an independent structural reconstruction of the output ports expected by the inspected BookSim AnyNet implementation.
+
+### 18.1 Routing-function registration clarified
+
+BookSim combines the configured routing-function name with the topology name when forming the lookup key:
+
+`routing_function + "_" + topology`
+
+The configurations use `routing_function = muqarnas` and `topology = anynet`, producing the lookup key `muqarnas_anynet`. The inspected AnyNet source registers that exact key:
+
+```cpp
+gRoutingFunctionMap["muqarnas_anynet"] = &muqarnas_anynet;
+```
+
+Therefore, the apparent difference between the configuration value `muqarnas` and the registered name `muqarnas_anynet` is explained by BookSim's name composition; it is not, by itself, a registration mismatch. The callback uses the packet source and destination together with the current router ID to select an output port from the Muqarnas route table.
+
+### 18.2 Independent all-pairs structural and output-port audit
+
+A Python audit reconstructed the bidirectional adjacency and expected output-port numbering from the generated AnyNet files and the inspected source behavior. The reconstruction accounts for terminal/ejection ports being allocated before router-neighbor ports and for router neighbors being traversed in sorted map order. It then checked every ordered non-self PE source/destination pair in both configurations.
+
+| Audit item | Tree-only | Express |
+|---|---:|---:|
+| Routers | 21 | 21 |
+| Terminals | 16 | 16 |
+| Directed adjacency entries | 40 | 80 |
+| Direct lateral routes | 0 | 40 |
+| Hierarchical routes | 240 | 200 |
+| Maximum route hops | 4 | 4 |
+| Structural/output-port reconstruction errors | 0 | 0 |
+| Audit status | PASS | PASS |
+
+The 40 direct lateral routes in Express represent 20 physical lateral links in both directions; they are not 40 physical links. The 40 and 80 directed adjacency entries correspond respectively to 20 and 40 undirected physical router links.
+
+The audit establishes that the expected paths and reconstructed output-port assignments are internally consistent with the parsed graph and inspected port-allocation rules for all 240 ordered non-self PE pairs. It is an independent structural reconstruction, not a runtime observation of the compiled callback for all pairs.
+
+### 18.3 Updated smoke run
+
+A subsequent Tree-only/Express smoke workflow completed successfully on 1 December 2026. The generated graph reports were:
+
+| Graph | Routers | Terminals | Backbone links | Active lateral links |
+|---|---:|---:|---:|---:|
+| Tree-only | 21 | 16 | 20 | 0 |
+| Express | 21 | 16 | 20 | 20 |
+
+The smoke run printed mean packet latency of 23.9984 cycles for Tree-only and 23.1920 cycles for Express. This is a single-seed, Uniform-traffic smoke observation at injection rate 0.01, not a statistically supported performance result. It does not demonstrate saturation behavior or superiority over other architectures.
+
+### 18.4 Evidence status after this update
+
+**Established by the latest checks**
+- The configured routing name and registered callback key are consistent after accounting for BookSim's topology-name composition.
+- The Tree-only and Express generated graphs have the intended 21-router, 16-terminal structure and link counts.
+- The independent all-pairs structural/output-port reconstruction passed for all 240 ordered non-self PE pairs in each configuration, with no reconstruction errors.
+- The 1 December smoke workflow completed successfully.
+
+**Still not established**
+- Runtime callback output-port correctness for every source/destination pair. The existing dynamic trace covers only PE0→PE1.
+- A validated multi-seed Muqarnas BookSim performance characterization, injection-rate sweep, or saturation point.
+- Exact replay of the same packet source, destination, and injection-cycle trace across Muqarnas and competitor networks.
+- A fair, matched-condition comparison against external NoC architectures.
+- Physical area, power, energy, or maximum clock frequency.
+
+**Next validation steps**
+1. Add a deterministic runtime test that exercises all ordered non-self PE pairs in both configurations and compares the callback's selected output port with the expected port.
+2. Keep that route-correctness test separate from performance experiments.
+3. After runtime route validation, run multiple seeds and an injection-rate sweep, preserving complete logs and classifying unstable runs explicitly.
+4. Implement exact packet-trace replay before drawing comparative conclusions.
+
+The results in this section update the routing-registration and static route-audit status only. They do not change the evidence boundaries or performance limitations recorded in Sections 15–17.
