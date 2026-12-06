@@ -12,11 +12,15 @@ This page is a research and engineering log. It distinguishes implemented compon
 
 ## Architecture at a glance
 
-The diagram below summarizes the current 4×4, 16-PE Muqarnas-NoC prototype. It shows the root router, four regional domain switches, the sixteen processing elements, the always-on hierarchical backbone, and the optional intra-domain express connections.
+The current 16-PE Muqarnas-NoC prototype is presented below in two complementary views. Figure 1 introduces the hierarchy and its four communication domains; Figure 2 expands the logical network to show router identifiers, terminal attachment, link classes, and an example inter-domain route.
 
 ![Muqarnas-NoC hierarchical architecture: one root router, four domain switches, sixteen processing elements, and configurable intra-domain express links](/images/muqarnas-noc-architecture.svg)
 
-*Figure 1. Conceptual architecture of the current 16-PE prototype. Solid lines represent the always-on hierarchy; dashed amber lines indicate optional/configurable lateral links. The dashed links are illustrative: the exact enabled set is configuration-dependent.*
+*Figure 1. High-level architecture of the 16-PE prototype. Solid lines denote the always-on hierarchical backbone; dashed amber lines denote illustrative configurable intra-domain lateral links. The exact enabled express-link set depends on the selected configuration.*
+
+![Detailed Muqarnas-NoC logical network: PE routers R0–R15, domain routers R16–R19, root router R20, terminal attachments, and an example inter-domain route](/images/muqarnas-noc-network-details.svg)
+
+*Figure 2. Detailed logical connectivity view. Each PE router is attached to one endpoint terminal. The example route illustrates hierarchical forwarding across domains; it is not a physical floorplan or a port-level RTL timing diagram. Dashed links are illustrative and do not enumerate a specific enabled-link mask.*
 
 ## 1. Research objectives
 
