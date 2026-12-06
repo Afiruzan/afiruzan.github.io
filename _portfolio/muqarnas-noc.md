@@ -10,6 +10,14 @@ Muqarnas-NoC is an ongoing research project exploring a hierarchical, reconfigur
 
 This page is a research and engineering log. It distinguishes implemented components, measured results, diagnostic observations, and planned experiments. Results are not presented as final architectural claims unless the corresponding experiment has completed under a documented methodology.
 
+## Architecture at a glance
+
+The diagram below summarizes the current 4×4, 16-PE Muqarnas-NoC prototype. It shows the root router, four regional domain switches, the sixteen processing elements, the always-on hierarchical backbone, and the optional intra-domain express connections.
+
+![Muqarnas-NoC hierarchical architecture: one root router, four domain switches, sixteen processing elements, and configurable intra-domain express links](/images/muqarnas-noc-architecture.svg)
+
+*Figure 1. Conceptual architecture of the current 16-PE prototype. Solid lines represent the always-on hierarchy; dashed amber lines indicate optional/configurable lateral links. The dashed links are illustrative: the exact enabled set is configuration-dependent.*
+
 ## 1. Research objectives
 
 The project investigates whether a structured hierarchy with configurable lateral and express links can provide useful communication flexibility for accelerator-oriented processing-element (PE) arrays.
