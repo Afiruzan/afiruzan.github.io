@@ -650,3 +650,83 @@ The smoke run printed mean packet latency of 23.9984 cycles for Tree-only and 23
 4. Implement exact packet-trace replay before drawing comparative conclusions.
 
 The results in this section update the routing-registration and static route-audit status only. They do not change the evidence boundaries or performance limitations recorded in Sections 15–17.
+
+## 19. Muqarnas BookSim throughput pilot and 48-run sweep (3 December 2026)
+
+This update records the first throughput-mode experiments for the Tree-only and Express Muqarnas graph abstractions. It follows the routing-function and static output-port reconstruction documented in Section 18. These runs are exploratory BookSim measurements; they are not RTL measurements and do not establish a validated saturation point or superiority over competing NoCs.
+
+### 19.1 Throughput-mode semantics inspected
+
+The BookSim source was inspected before launching the sweep. The relevant findings were:
+
+- `sim_type = throughput` selects the throughput-mode path; the latency-specific convergence and latency-threshold abort logic is disabled in this mode.
+- The default BookSim configuration sets `sample_period = 1000`, `max_samples = 10`, and `latency_thres = 500` cycles. The inspected pilot configurations retain their own generated settings.
+- Packet injection and acceptance counters are incremented during the warm-up and running states. The final accepted and injected packet rates are reported separately.
+- The automatic outstanding-packet drain loop is executed in latency mode, not throughput mode. Consequently, a nonzero final in-flight-flit count in a throughput run is not, by itself, evidence of packet loss or deadlock.
+- The pilot logs showed accepted-to-injected ratios very close to, but occasionally slightly above, one. These ratios should be treated cautiously because the counters are accumulated at different network events and the run's measurement boundaries do not constitute a packet-by-packet conservation proof.
+
+### 19.2 Four-case throughput pilot
+
+A preliminary four-case pilot converted the existing Tree-only and Express Uniform/Transpose configurations from latency mode to throughput mode. All four processes returned exit code 0.
+
+For the final reported sample in each run:
+
+| Traffic | Configuration | Accepted packet rate per node | Network accepted rate (×16) | Mean hops |
+|---|---|---:|---:|---:|
+| Uniform | Tree-only | 0.0875208 | 1.400333 | 4.36323 |
+| Uniform | Express | 0.0881542 | 1.410467 | 4.22837 |
+| Transpose | Tree-only | 0.0911083 | 1.457733 | 3.36736 |
+| Transpose | Express | 0.0911083 | 1.457733 | 3.36736 |
+
+These are single-seed pilot observations at the nominal 10% injection setting. The network accepted rate is the per-node accepted rate multiplied by 16 terminals; it is not a separately measured application goodput metric. The pilot suggested a small Uniform-traffic difference and no observed Transpose difference, motivating a multi-seed sweep rather than a performance claim.
+
+### 19.3 Multi-seed throughput sweep
+
+A Python runner, `scripts/run_throughput_sweep.py`, generated and ran 48 configurations:
+
+- Two graph configurations: Tree-only and Express.
+- Two traffic patterns: Uniform and Transpose.
+- Four configured injection rates: 0.05, 0.06, 0.08, and 0.10.
+- Three random seeds: 1, 2, and 3.
+- Total: 2 × 2 × 4 × 3 = **48 runs**.
+
+All **48/48 runs completed** with status `COMPLETED` and produced a CSV row and a retained log. The result directory was:
+
+`results/booksim_throughput_sweep_20261203T145600Z/`
+
+The CSV is `throughput_results.csv`; per-run configurations and logs are retained in the corresponding `configs/` and `logs/` subdirectories. The runner records accepted/injected rates, their ratio, accepted flit rate, diagnostic latency and hop values, final in-flight-flit count, process return code, and elapsed time.
+
+Mean accepted packet rates across the three seeds, in packets per node per cycle:
+
+| Traffic | Configured injection | Tree-only | Express | Express change |
+|---|---:|---:|---:|---:|
+| Uniform | 0.05 | 0.050222 | 0.050224 | +0.003% |
+| Uniform | 0.06 | 0.060306 | 0.060307 | +0.002% |
+| Uniform | 0.08 | 0.080017 | 0.080015 | −0.002% |
+| Uniform | 0.10 | 0.087117 | 0.087876 | +0.87% |
+| Transpose | 0.05 | 0.050244 | 0.050244 | 0.00% |
+| Transpose | 0.06 | 0.060312 | 0.060312 | 0.00% |
+| Transpose | 0.08 | 0.080033 | 0.080033 | 0.00% |
+| Transpose | 0.10 | 0.091493 | 0.091493 | 0.00% |
+
+The small Uniform difference at 0.10 is exploratory and has not been established as statistically significant. At the lower tested rates, the mean accepted rates are effectively indistinguishable at the displayed precision. For Transpose, the reported means are identical for the two graph configurations at all four rates.
+
+### 19.4 Interpretation, limitations, and next checks
+
+The 48 successful process completions establish that the configured sweep ran to completion; they do not prove that every operating point reached a steady state, that all generated packets were ultimately delivered, or that the highest tested rate is the saturation point. In particular:
+
+- Only three seeds, two traffic patterns, and four injection rates were tested.
+- The sweep does not include Hotspot traffic, receiver backpressure, or an exact matched-trace replay against RTL and competitor topologies.
+- Throughput-mode runs do not automatically drain all outstanding packets at termination. Final in-flight counts and sample-to-sample trends therefore need examination.
+- The accepted-to-injected ratios slightly above one in some runs require careful interpretation; they are not evidence of more than 100% packet delivery.
+- The reported latency values in throughput mode are diagnostic values and must not be mixed with latency-mode results as if they were measured under the same stopping and draining procedure.
+- A zero process return code and a `COMPLETED` parser status are execution-status checks, not independent proofs of steady-state convergence or deadlock freedom.
+
+**Next validation tasks**
+1. Analyze the per-sample accepted-rate and in-flight-flit trends in the retained logs to check for continuing backlog growth.
+2. Inspect the traffic-generation and source-queue behavior to verify that the offered load matches the intended injection rate.
+3. Add more seeds and intermediate injection points around the observed throughput roll-off, with explicit stable/unstable criteria.
+4. Add Hotspot and controlled receiver-backpressure experiments.
+5. Keep route-correctness validation, throughput characterization, RTL measurements, and fair competitor comparisons as separate evidence tracks.
+
+No general claim that Express improves throughput is made from this pilot. The current evidence supports only a limited observation: a small difference appeared for Uniform traffic at the 0.10 setting, while no mean-throughput difference was observed for Transpose in this 48-run sweep.
