@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+<title id="title">Muqarnas-NoC hierarchical 4 by 4 architecture</title>
+<desc id="desc">A root router connects to four domain switches. Each domain switch connects to four processing elements, for sixteen processing elements total. Dashed links indicate optional configurable lateral or express connections within domains.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>
+  <linearGradient id="root" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#172554"/><stop offset="1" stop-color="#1e40af"/></linearGradient>
+  <linearGradient id="domain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#0f172a" flood-opacity=".10"/></filter>
+  <style>
+    .h{font:700 34px Inter,Arial,sans-serif;fill:#0f172a}.sub{font:400 18px Inter,Arial,sans-serif;fill:#475569}
+    .rootlabel{font:700 23px Inter,Arial,sans-serif;fill:#fff}.rootminor{font:500 15px Inter,Arial,sans-serif;fill:#dbeafe}
+    .domain-title{font:700 21px Inter,Arial,sans-serif;fill:#0f172a}.domain-sub{font:500 14px Inter,Arial,sans-serif;fill:#64748b}
+    .pe{font:700 18px Inter,Arial,sans-serif;fill:#0f172a}.pe-sub{font:500 12px Inter,Arial,sans-serif;fill:#64748b}
+    .legend{font:500 16px Inter,Arial,sans-serif;fill:#334155}.note{font:400 14px Inter,Arial,sans-serif;fill:#64748b}
+    .backbone{fill:none;stroke:#334155;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .express{fill:none;stroke:#d97706;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 9;opacity:.9}
+  </style>
+</defs>
+<rect width="1600" height="1120" rx="28" fill="url(#bg)"/>
+<g opacity=".18" stroke="#94a3b8" fill="none" stroke-width="2">
+ <path d="M65 70h110l35 35-35 35H65l-35-35zM1425 70h110l35 35-35 35h-110l-35-35z"/>
+ <path d="M65 920h110l35 35-35 35H65l-35-35zM1425 920h110l35 35-35 35h-110l-35-35z"/>
+</g>
+<text x="800" y="75" text-anchor="middle" class="h">Muqarnas-NoC Architecture</text>
+<text x="800" y="108" text-anchor="middle" class="sub">A hierarchical, reconfigurable 4 × 4 Network-on-Chip · 16 Processing Elements</text>
+
+<!-- Root and backbone trunks -->
+<path class="backbone" d="M800 250 V285 H205 V355 M800 285 H595 V355 M800 285 H1005 V355 M800 285 H1395 V355"/>
+<g filter="url(#shadow)">
+ <path d="M800 145 L880 190 L880 250 L800 295 L720 250 L720 190 Z" fill="url(#root)"/>
+ <path d="M800 160 L862 195 L862 245 L800 280 L738 245 L738 195 Z" fill="none" stroke="#93c5fd" stroke-width="2" opacity=".8"/>
+</g>
+<text x="800" y="218" text-anchor="middle" class="rootlabel">Root Router</text>
+<text x="800" y="245" text-anchor="middle" class="rootminor">R · Global hierarchy</text>
+
+<!-- Domain containers -->
+<g filter="url(#shadow)">
+ <rect x="55" y="355" width="300" height="490" rx="24" fill="url(#domain)" stroke="#cbd5e1" stroke-width="2"/>
+ <rect x="445" y="355" width="300" height="490" rx="24" fill="url(#domain)" stroke="#cbd5e1" stroke-width="2"/>
+ <rect x="855" y="355" width="300" height="490" rx="24" fill="url(#domain)" stroke="#cbd5e1" stroke-width="2"/>
+ <rect x="1245" y="355" width="300" height="490" rx="24" fill="url(#domain)" stroke="#cbd5e1" stroke-width="2"/>
+</g>
+<!-- domain router connection stems -->
+<g class="backbone">
+ <path d="M205 285 V395 M595 285 V395 M1005 285 V395 M1395 285 V395"/>
+ <path d="M205 455 V520 M205 455 V700 M595 455 V520 M595 455 V700 M1005 455 V520 M1005 455 V700 M1395 455 V520 M1395 455 V700"/>
+ <path d="M145 520 V560 M265 520 V560 M145 700 V740 M265 700 V740"/>
+ <path d="M535 520 V560 M655 520 V560 M535 700 V740 M655 700 V740"/>
+ <path d="M945 520 V560 M1065 520 V560 M945 700 V740 M1065 700 V740"/>
+ <path d="M1335 520 V560 M1455 520 V560 M1335 700 V740 M1455 700 V740"/>
+</g>
+<!-- Domain headers -->
+<g>
+ <rect x="135" y="395" width="140" height="60" rx="15" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+ <rect x="525" y="395" width="140" height="60" rx="15" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/>
+ <rect x="935" y="395" width="140" height="60" rx="15" fill="#f3e8ff" stroke="#c084fc" stroke-width="2"/>
+ <rect x="1325" y="395" width="140" height="60" rx="15" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+ <text x="205" y="421" text-anchor="middle" class="domain-title">Domain 0</text><text x="205" y="441" text-anchor="middle" class="domain-sub">H₀ · Regional switch</text>
+ <text x="595" y="421" text-anchor="middle" class="domain-title">Domain 1</text><text x="595" y="441" text-anchor="middle" class="domain-sub">H₁ · Regional switch</text>
+ <text x="1005" y="421" text-anchor="middle" class="domain-title">Domain 2</text><text x="1005" y="441" text-anchor="middle" class="domain-sub">H₂ · Regional switch</text>
+ <text x="1395" y="421" text-anchor="middle" class="domain-title">Domain 3</text><text x="1395" y="441" text-anchor="middle" class="domain-sub">H₃ · Regional switch</text>
+</g>
+<!-- express links, dashed overlays inside each domain -->
+<g class="express">
+ <path d="M105 580 Q205 500 305 580 M105 760 Q205 680 305 760 M105 580 Q205 850 305 760 M105 760 Q205 850 305 580"/>
+ <path d="M495 580 Q595 500 695 580 M495 760 Q595 680 695 760 M495 580 Q595 850 695 760 M495 760 Q595 850 695 580"/>
+ <path d="M905 580 Q1005 500 1105 580 M905 760 Q1005 680 1105 760 M905 580 Q1005 850 1105 760 M905 760 Q1005 850 1105 580"/>
+ <path d="M1295 580 Q1395 500 1495 580 M1295 760 Q1395 680 1495 760 M1295 580 Q1395 850 1495 760 M1295 760 Q1395 850 1495 580"/>
+</g>
+<!-- PE cards -->
+<g filter="url(#shadow)">
+ <g fill="#fff" stroke="#93c5fd" stroke-width="2"><rect x="85" y="560" width="120" height="80" rx="14"/><rect x="205" y="560" width="120" height="80" rx="14"/><rect x="85" y="740" width="120" height="80" rx="14"/><rect x="205" y="740" width="120" height="80" rx="14"/></g>
+ <g fill="#fff" stroke="#86efac" stroke-width="2"><rect x="475" y="560" width="120" height="80" rx="14"/><rect x="595" y="560" width="120" height="80" rx="14"/><rect x="475" y="740" width="120" height="80" rx="14"/><rect x="595" y="740" width="120" height="80" rx="14"/></g>
+ <g fill="#fff" stroke="#d8b4fe" stroke-width="2"><rect x="885" y="560" width="120" height="80" rx="14"/><rect x="1005" y="560" width="120" height="80" rx="14"/><rect x="885" y="740" width="120" height="80" rx="14"/><rect x="1005" y="740" width="120" height="80" rx="14"/></g>
+ <g fill="#fff" stroke="#fdba74" stroke-width="2"><rect x="1275" y="560" width="120" height="80" rx="14"/><rect x="1395" y="560" width="120" height="80" rx="14"/><rect x="1275" y="740" width="120" height="80" rx="14"/><rect x="1395" y="740" width="120" height="80" rx="14"/></g>
+</g>
+<g text-anchor="middle">
+ <g class="pe"><text x="145" y="594">PE 0</text><text x="265" y="594">PE 1</text><text x="145" y="774">PE 4</text><text x="265" y="774">PE 5</text>
+ <text x="535" y="594">PE 2</text><text x="655" y="594">PE 3</text><text x="535" y="774">PE 6</text><text x="655" y="774">PE 7</text>
+ <text x="945" y="594">PE 8</text><text x="1065" y="594">PE 9</text><text x="945" y="774">PE 12</text><text x="1065" y="774">PE 13</text>
+ <text x="1335" y="594">PE 10</text><text x="1455" y="594">PE 11</text><text x="1335" y="774">PE 14</text><text x="1455" y="774">PE 15</text></g>
+ <g class="pe-sub"><text x="145" y="616">Processing element</text><text x="265" y="616">Processing element</text><text x="145" y="796">Processing element</text><text x="265" y="796">Processing element</text>
+ <text x="535" y="616">Processing element</text><text x="655" y="616">Processing element</text><text x="535" y="796">Processing element</text><text x="655" y="796">Processing element</text>
+ <text x="945" y="616">Processing element</text><text x="1065" y="616">Processing element</text><text x="945" y="796">Processing element</text><text x="1065" y="796">Processing element</text>
+ <text x="1335" y="616">Processing element</text><text x="1455" y="616">Processing element</text><text x="1335" y="796">Processing element</text><text x="1455" y="796">Processing element</text></g>
+</g>
+<!-- legend -->
+<g transform="translate(330 910)">
+ <path d="M0 0 H100" class="backbone"/><text x="118" y="6" class="legend">Always-on hierarchical backbone</text>
+ <path d="M510 0 H610" class="express"/><text x="628" y="6" class="legend">Configurable lateral / express links</text>
+</g>
+<text x="800" y="1000" text-anchor="middle" class="sub">1 root router · 4 regional switches · 16 PE tiles · 4 communication domains</text>
+<text x="800" y="1035" text-anchor="middle" class="note">Conceptual architecture view — dashed express connections are illustrative, not a physical-layout or routing-port diagram.</text>
+<text x="800" y="1062" text-anchor="middle" class="note">The exact enabled-link set depends on the configuration and the implementation model.</text>
+</svg>
