@@ -95,17 +95,23 @@
 </g>
 <!-- endpoint terminals below each PE -->
 <g class="solid">
- <path d="M130 669 V895 M265 669 V895 M130 869 V895 M265 869 V895 M400 669 V895 M535 669 V895 M400 869 V895 M535 869 V895 M670 669 V895 M805 669 V895 M670 869 V895 M805 869 V895 M940 669 V895 M1075 669 V895 M940 869 V895 M1075 869 V895"/>
+ <path d="M130 669 V690 M265 669 V690 M130 869 V890 M265 869 V890 M400 669 V690 M535 669 V690 M400 869 V890 M535 869 V890 M670 669 V690 M805 669 V690 M670 869 V890 M805 869 V890 M940 669 V690 M1075 669 V690 M940 869 V890 M1075 869 V890"/>
 </g>
-<g>
- <g class="term"><rect x="98" y="895" width="64" height="35" rx="8"/><rect x="233" y="895" width="64" height="35" rx="8"/><rect x="98" y="895" width="64" height="35" rx="8"/><rect x="233" y="895" width="64" height="35" rx="8"/></g>
- <g class="term"><rect x="368" y="895" width="64" height="35" rx="8"/><rect x="503" y="895" width="64" height="35" rx="8"/><rect x="638" y="895" width="64" height="35" rx="8"/><rect x="773" y="895" width="64" height="35" rx="8"/><rect x="908" y="895" width="64" height="35" rx="8"/><rect x="1043" y="895" width="64" height="35" rx="8"/></g>
+<g class="term">
+ <rect x="98" y="690" width="64" height="30" rx="8"/><rect x="233" y="690" width="64" height="30" rx="8"/>
+ <rect x="98" y="890" width="64" height="30" rx="8"/><rect x="233" y="890" width="64" height="30" rx="8"/>
+ <rect x="368" y="690" width="64" height="30" rx="8"/><rect x="503" y="690" width="64" height="30" rx="8"/>
+ <rect x="368" y="890" width="64" height="30" rx="8"/><rect x="503" y="890" width="64" height="30" rx="8"/>
+ <rect x="638" y="690" width="64" height="30" rx="8"/><rect x="773" y="690" width="64" height="30" rx="8"/>
+ <rect x="638" y="890" width="64" height="30" rx="8"/><rect x="773" y="890" width="64" height="30" rx="8"/>
+ <rect x="908" y="690" width="64" height="30" rx="8"/><rect x="1043" y="690" width="64" height="30" rx="8"/>
+ <rect x="908" y="890" width="64" height="30" rx="8"/><rect x="1043" y="890" width="64" height="30" rx="8"/>
 </g>
 <g text-anchor="middle" class="termtxt">
- <text x="130" y="917">T0</text><text x="265" y="917">T1</text><text x="130" y="917">T4</text><text x="265" y="917">T5</text>
- <text x="400" y="917">T2</text><text x="535" y="917">T3</text><text x="400" y="917">T6</text><text x="535" y="917">T7</text>
- <text x="670" y="917">T8</text><text x="805" y="917">T9</text><text x="670" y="917">T12</text><text x="805" y="917">T13</text>
- <text x="940" y="917">T10</text><text x="1075" y="917">T11</text><text x="940" y="917">T14</text><text x="1075" y="917">T15</text>
+ <text x="130" y="710">T0</text><text x="265" y="710">T1</text><text x="130" y="910">T4</text><text x="265" y="910">T5</text>
+ <text x="400" y="710">T2</text><text x="535" y="710">T3</text><text x="400" y="910">T6</text><text x="535" y="910">T7</text>
+ <text x="670" y="710">T8</text><text x="805" y="710">T9</text><text x="670" y="910">T12</text><text x="805" y="910">T13</text>
+ <text x="940" y="710">T10</text><text x="1075" y="710">T11</text><text x="940" y="910">T14</text><text x="1075" y="910">T15</text>
 </g>
 <text x="600" y="970" text-anchor="middle" class="small">Each PE router is attached to one local terminal; terminals are endpoints, not transit routers.</text>
 
