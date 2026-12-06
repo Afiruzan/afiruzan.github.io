@@ -22,6 +22,15 @@ I work on computer architecture and hardware systems for efficient data movement
 
 This website presents selected research directions, implementation work, and technical materials. Project descriptions distinguish ongoing design and evaluation from experimentally validated results; performance claims are included only when supported by reproducible measurements.
 
+
+## Biography
+
+I hold a Ph.D. in Computer Engineering, specializing in Computer Architecture, from the Science and Research Branch of Islamic Azad University in Tehran, Iran. Dr. Mehdi Modarressi supervised both my M.Sc. and Ph.D. studies. During my doctoral research, I also had the privilege of receiving guidance from Dr. Midia Reshadi.
+
+After defending my Ph.D. proposal, my father's illness required me to return to my family’s hometown, a small and relatively remote city. He later passed away. During the COVID-19 pandemic, with the continued guidance and support of my advisors, I was able to complete my doctoral research and successfully defend my dissertation. Personal and family circumstances eventually led me to remain in that hometown.
+
+This journey has shaped both my personal and academic path. Despite the challenges, I have remained committed to research in computer architecture, reconfigurable Network-on-Chip systems, and efficient hardware for AI acceleration.
+
 ## Latest research update
 
 The Muqarnas-NoC 4×4 RTL prototype has completed a 12-case open-loop benchmark comparing tree-only and express-link configurations across uniform, transpose, and hotspot traffic. All cases passed packet-accounting and drain checks. Express links reduced mean end-to-end latency by 9.80% for uniform traffic and 19.54% for hotspot traffic; transpose averages were unchanged. These are preliminary, workload-specific RTL measurements (two seeds, one injection setting), not evidence of overall superiority or a comparison against other NoC designs. [Read the experiment setup, full results, and limitations →](/portfolio/muqarnas-noc/).
