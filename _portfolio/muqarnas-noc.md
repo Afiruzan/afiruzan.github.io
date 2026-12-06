@@ -22,6 +22,11 @@ The current 16-PE Muqarnas-NoC prototype is presented below in two complementary
 
 *Figure 2. Detailed logical connectivity view. Each PE router is attached to one endpoint terminal. The example route illustrates hierarchical forwarding across domains; it is not a physical floorplan or a port-level RTL timing diagram. Dashed links are illustrative and do not enumerate a specific enabled-link mask.*
 
+![RTL-derived internal block diagram of the Muqarnas-NoC root router, showing four input FIFOs, destination decoding, four round-robin arbiters, output muxes, and valid-ready flow control](/images/muqarnas-root-router-rtl.svg)
+
+*Figure 3. RTL-derived internal architecture of the root switch instance `mq_switch(NP=4, IS_ROOT=1, DEPTH=4)`. The diagram reflects the implemented 40-bit, depth-four input FIFOs, destination-domain decoding from `flit[39:36]`, four independent 4-way round-robin arbiters, and grant-masked output selection. It is a logical RTL block diagram, not a physical layout or timing/pipeline diagram. No separate virtual-channel allocator or standalone crossbar module is shown because neither appears as a separate module in the inspected RTL.*
+
+
 ## 1. Research objectives
 
 The project investigates whether a structured hierarchy with configurable lateral and express links can provide useful communication flexibility for accelerator-oriented processing-element (PE) arrays.
