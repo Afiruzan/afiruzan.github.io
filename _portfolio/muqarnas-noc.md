@@ -747,3 +747,42 @@ The 48 successful process completions establish that the configured sweep ran to
 5. Keep route-correctness validation, throughput characterization, RTL measurements, and fair competitor comparisons as separate evidence tracks.
 
 No general claim that Express improves throughput is made from this pilot. The current evidence supports only a limited observation: a small difference appeared for Uniform traffic at the 0.10 setting, while no mean-throughput difference was observed for Transpose in this 48-run sweep.
+
+## 20. December 2026 RTL open-loop rate-sweep update (11 December 2026)
+
+This section records the latest RTL open-loop experiments reported from the local Ubuntu/VMware environment. These results extend the earlier 12-case open-loop experiment in Section 13. They remain RTL measurements and are not BookSim results.
+
+### 20.1 Completed operating points
+
+The 10% and 20% offered-injection settings have been exercised with the following matrix at each rate:
+
+- Three traffic patterns.
+- Two random seeds.
+- Two configurations: Tree-only and Express.
+- Twelve simulation cases per injection setting.
+
+The completed cases provide an initial rate-dependent RTL data point. The available result summary does not yet include a validated aggregate table of latency and throughput means, confidence intervals, or per-case raw CSV values; therefore no numerical performance advantage is claimed here.
+
+### 20.2 30% Hotspot diagnostic
+
+At the 30% Hotspot operating point, the Tree-only configuration with seed 1 reported:
+
+| Counter | Observed value |
+|---|---:|
+| Generated packets | 2,825 |
+| Accepted and delivered packets | 2,809 |
+| Dropped packets | 16 |
+| Protocol errors | 0 |
+
+The 16-packet discrepancy is consistent with source-side queue overflow/drop behavior in this run. It is not evidence of an internal NoC protocol error. This operating point must be classified as a source-injection limitation / incomplete offered-load delivery, not as a clean lossless throughput measurement. It should not be combined with lossless cases when computing performance means.
+
+### 20.3 Evidence boundaries and required follow-up
+
+- The 10% and 20% cases are reported as completed experiment cases, but their per-case metrics and aggregate statistics must be extracted from the raw result files before numerical comparisons are published.
+- The 30% Hotspot Tree-only seed-1 run is explicitly flagged for source-side drops.
+- No conclusion about saturation throughput, statistically significant Express benefit, or superiority over Mesh/Torus/Flattened Butterfly follows from these observations.
+- These RTL results are separate from the BookSim baseline and Muqarnas BookSim pilot results in Sections 6 and 19.
+- The current implementation remains the 16-PE (4×4) prototype. The 256-PE design remains a future scale-up target.
+
+**Next steps:** preserve the raw logs and per-run CSVs; verify the source queue capacity and overflow policy; rerun the affected Hotspot case with a non-overflowing source setup or explicitly report the offered-load loss; then compute per-configuration means and confidence intervals from the complete matched cases. Keep execution serially on the researcher's Ubuntu VMware machine.
+
