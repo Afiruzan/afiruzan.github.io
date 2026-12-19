@@ -209,9 +209,19 @@ The local Ubuntu VM is the execution environment. The website reports selected r
 
 The values on this page are tied to the experiment stages described above. Unstable runs are explicitly identified, diagnostic observations are not promoted to final performance claims, and the current 4×4 prototype is distinguished from the planned 16×16 scale-up. No claim of Muqarnas superiority is made until the Muqarnas model and competing architectures have been evaluated under a fair, reproducible methodology.
 
-## 10. Source code and project updates
+## 10. Source code, video, and project updates
 
-The project source and engineering updates are associated with the [Afiruzan GitHub profile](https://github.com/Afiruzan/). This page will be updated as additional experiments complete and their raw data and analysis are validated.
+The complete source code, RTL implementation, verification environment, simulation artifacts, architecture diagrams, and research documentation are maintained in the official project repository:
+
+**GitHub repository:** [Muqarnas-NoC-RTL](https://github.com/Afiruzan/Muqarnas-NoC-RTL)
+
+Watch the project introduction video:
+
+[![Watch the Muqarnas-NoC project video](https://img.youtube.com/vi/Y8XynyEK3i0/hqdefault.jpg)](https://youtu.be/Y8XynyEK3i0)
+
+[**Watch the Muqarnas-NoC video on YouTube**](https://youtu.be/Y8XynyEK3i0)
+
+The repository is the primary source for project code and technical artifacts. This research page will be updated as additional experiments complete and their raw data and analysis are validated.
 
 
 ## 11. API connectivity and autonomous workflow update (7 November 2026)
